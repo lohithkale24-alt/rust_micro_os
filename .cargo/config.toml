@@ -1,0 +1,13 @@
+[build]
+target = "i686-unknown-none"
+
+[target.i686-unknown-none]
+linker = "rust-lld"
+rustflags = [
+    "-C", "link-arg=-Tboot/linker.ld",
+    "-C", "relocation-model=static",
+]
+
+[unstable]
+build-std = ["core", "alloc"]
+build-std-features = ["compiler-builtins-mem"]
